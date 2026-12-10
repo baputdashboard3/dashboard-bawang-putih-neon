@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Streamlit ---
+# JANGAN commit: berisi password & koneksi database.
+# Salin dari .streamlit/secrets.toml.example lalu isi nilainya.
+.streamlit/secrets.toml
+.streamlit/secrets.toml.*
+!.streamlit/secrets.toml.example
+.env
+.env.*
+!.env.example
+# Jangan sertakan cadangan kredensial atau dump database deployment.
+*.sql.dump
+*.pgdump
+*.backup
+
+# --- Log & output sementara ---
+*.log
+st_out.log
+st_err.log
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# --- File lock sementara Microsoft Office (~$...) ---
+~$*
+
+# --- Runtime & cache ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

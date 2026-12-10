@@ -1,0 +1,10 @@
+# Pin dependensi inti dari salinan proyek dipertahankan; driver runtime PostgreSQL.
+# Gunakan virtual environment terpisah untuk salinan Neon (Python 3.13 disarankan).
+pandas==3.0.5
+numpy==2.5.2
+openpyxl==3.1.5
+sqlalchemy==2.0.54
+psycopg2-binary==2.9.11
+scikit-learn==1.9.1
+streamlit==1.64.0
+plotly==7.1.0
