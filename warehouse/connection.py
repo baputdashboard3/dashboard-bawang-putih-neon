@@ -7,7 +7,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 
 SCHEMA = "bawang_putih_dashboard"
-SEARCH_PATH_OPTIONS = f"-csearch_path={SCHEMA},public"
 _CONFIG_ERROR = (
     "Configure a valid PostgreSQL DATABASE_URL in the environment or at the root "
     "of Streamlit secrets. The URL is not displayed for security."
@@ -73,9 +72,6 @@ def get_database_url():
 def create_db_engine(database_url=None):
     """Build an engine without connecting; every connection uses our schema."""
     url = get_database_url() if database_url is None else _normalize_database_url(database_url)
-    return create_engine(
-        url,
-        connect_args={"options": SEARCH_PATH_OPTIONS},
-        pool_pre_ping=True,
-        hide_parameters=True,
-    )
+    # Neon pooler menolak startup parameter options=search_path.
+    # Semua schema dikualifikasi eksplisit oleh metadata dan query runtime.
+    return create_engine(url, pool_pre_ping=True, hide_parameters=True)

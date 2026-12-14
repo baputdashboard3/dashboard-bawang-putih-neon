@@ -40,9 +40,9 @@ def load_harga_from_warehouse(database_url: str | None = None) -> pd.DataFrame:
         SELECT d.tanggal AS "Tanggal", d.tahun AS "Tahun", d.bulan AS "Bulan",
                d.namabulan AS "NamaBulan", w.namakabupaten AS "Kabupaten",
                f.harga AS "Harga"
-        FROM fact_harga f
-        JOIN dim_waktu d ON d.waktukey = f.waktukey
-        JOIN dim_wilayah w ON w.wilayahkey = f.wilayahkey
+        FROM bawang_putih_dashboard.fact_harga f
+        JOIN bawang_putih_dashboard.dim_waktu d ON d.waktukey = f.waktukey
+        JOIN bawang_putih_dashboard.dim_wilayah w ON w.wilayahkey = f.wilayahkey
         ORDER BY d.tanggal, w.namakabupaten
     """
     try:
@@ -62,8 +62,8 @@ def load_jisdor_from_warehouse(database_url: str | None = None) -> pd.DataFrame:
     query = """
         SELECT d.tanggal AS "Tanggal", d.tahun AS "Tahun", d.bulan AS "Bulan",
                d.namabulan AS "NamaBulan", j.kurs AS "Kurs"
-        FROM fact_jisdor j
-        JOIN dim_waktu d ON d.waktukey = j.waktukey
+        FROM bawang_putih_dashboard.fact_jisdor j
+        JOIN bawang_putih_dashboard.dim_waktu d ON d.waktukey = j.waktukey
         ORDER BY d.tanggal
     """
     try:

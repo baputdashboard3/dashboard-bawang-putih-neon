@@ -83,14 +83,14 @@ class ConnectionTests(unittest.TestCase):
                 self.assertNotIn(url, str(raised.exception))
             self.assertIsNone(raised.exception.__cause__)
 
-    def test_engine_always_sets_dedicated_search_path(self):
+    def test_engine_avoids_pooler_unsupported_startup_search_path(self):
         with patch.object(connection, "create_engine") as create:
             result = connection.create_db_engine(FAKE_URL)
         self.assertIs(result, create.return_value)
         args, kwargs = create.call_args
         self.assertTrue(args[0].startswith("postgresql+psycopg2://"))
         self.assertIn("sslmode=require", args[0])
-        self.assertEqual(kwargs["connect_args"]["options"], "-csearch_path=bawang_putih_dashboard,public")
+        self.assertNotIn("connect_args", kwargs)
         self.assertTrue(kwargs["hide_parameters"])
         create.return_value.connect.assert_not_called()
 
